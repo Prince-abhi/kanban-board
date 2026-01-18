@@ -1,0 +1,177 @@
+/* ---------- THEME VARIABLES ---------- */
+:root {
+  --bg: #f4f6f8;
+  --text: #111;
+  --column-bg: #ffffff;
+  --accent: #f59e0b;
+  --note: #fff7a3;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --text: #f8fafc;
+  --column-bg: rgba(255,255,255,0.08);
+  --accent: #22d3ee;
+  --note: #fde68a;
+}
+
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s, color 0.4s;
+}
+
+header {
+  text-align: center;
+}
+
+/* ---------- MARQUEE ---------- */
+.marquee {
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  border-radius: 8px;
+  margin: 15px 0 25px;
+}
+
+.marquee span {
+  display: inline-block;
+  padding: 8px;
+  white-space: nowrap;
+  animation: scroll 14s linear infinite;
+}
+
+@keyframes scroll {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+
+/* ---------- BOARD ---------- */
+.kanban-board {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- COLUMN ---------- */
+.column {
+  width: 320px;
+  background: var(--column-bg);
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.column h2 {
+  text-align: center;
+}
+
+/* ---------- TASK LIST ---------- */
+.task-list {
+  min-height: 260px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/* ---------- STICKY NOTE (BIGGER) ---------- */
+.task {
+  background: var(--note);
+  min-height: 120px;
+  padding: 18px 16px 16px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  cursor: grab;
+  position: relative;
+  box-shadow: 4px 8px 16px rgba(0,0,0,0.25);
+  transform: rotate(-1.5deg);
+  transition: transform 0.2s;
+}
+
+.task:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+/* Tape */
+.task::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 25%;
+  width: 50%;
+  height: 14px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 4px;
+  transform: rotate(-2deg);
+}
+
+.task:hover {
+  transform: scale(1.05) rotate(0deg);
+}
+
+/* Task text */
+.task span {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: pre-wrap;
+}
+
+/* ❌ DELETE ICON (TOP-RIGHT) */
+.delete-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: crimson;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* ---------- ADD BUTTON ---------- */
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ---------- THEME ICON ---------- */
+#themeIcon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+  z-index: 1000;
+}
+
+#themeIcon:hover {
+  transform: scale(1.1) rotate(10deg);
+}

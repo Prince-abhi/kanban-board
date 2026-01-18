@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="themeIcon" title="Toggle Theme">🌙</div>
+
+  <header>
+    <h1>🗂️ Kanban Board</h1>
+  </header>
+
+  <div class="marquee">
+    <span>✨ Drag • Drop • Sticky Notes • Organize Better • Stay Productive ✨</span>
+  </div>
+
+  <div class="kanban-board">
+
+    <div class="column">
+      <h2>To Do Tasks</h2>
+      <div class="task-list" id="todo"></div>
+      <button onclick="addTask('todo')">+ Add Task</button>
+    </div>
+
+    <div class="column">
+      <h2>Tasks In Progress</h2>
+      <div class="task-list" id="inprogress"></div>
+      <button onclick="addTask('inprogress')">+ Add Task</button>
+    </div>
+
+    <div class="column">
+      <h2>Completed Tasks</h2>
+      <div class="task-list" id="done"></div>
+      <button onclick="addTask('done')">+ Add Task</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
